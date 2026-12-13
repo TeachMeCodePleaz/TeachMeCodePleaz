@@ -2,11 +2,9 @@
 
 **Software Engineer · Backend & Data Engineering**  
 M.S. in Computer Science at NYU Tandon · May 2027 · New York, NY  
-Open to 2027 new grad roles · [rz3373@nyu.edu](mailto:rz3373@nyu.edu)
+Open to 2027 new grad roles · [LinkedIn](https://www.linkedin.com/in/ruihan-z-53b78b395)
 
-I build backend services in **Java** and data pipelines with **Python and Spark**. My recent work ranges from deciding which operations can run in parallel in a [job tracker](https://github.com/TeachMeCodePleaz/JobTrack-Pro) to comparing [169 million weather observations](https://github.com/TeachMeCodePleaz/livestock-weather-risk) without giving extra weight to stations that report more often.
-
-Previously, I interned at **CIeNET Technologies**, where I built Python tools for automotive testing and traced false alarms in display checks to a screen-boundary edge case.
+I build backend services in **Java** and data pipelines with **Python and Spark**. During my internship at **CIeNET Technologies**, I built automotive test tools and traced false alarms in display checks to a screen-boundary edge case.
 
 <p>
   <img alt="Java" src="https://img.shields.io/badge/Java-244663?style=flat&amp;logo=openjdk&amp;logoColor=white">
@@ -32,7 +30,7 @@ I built a web app to track job applications, explore openings, and compare a ré
 
 ### [U.S. Weather Exposure for Livestock Planning](https://github.com/TeachMeCodePleaz/livestock-weather-risk)
 
-`PySpark` `Spark SQL` `Parquet` · NYU team project · Weather analytics
+`PySpark` `Spark SQL` `Parquet` · Team project
 
 Our team processed **169 million NOAA station-day records** from 2000–2025 to compare potential livestock locations. I implemented annual and seasonal exposure rates, trend estimates, and sensitivity checks for extreme heat, severe cold, and heavy rain.
 
@@ -44,30 +42,31 @@ I calculated each station’s rate using only valid observation days, then avera
 
 ### Network Traffic Triage
 
-`Python` `Random Forest` `Logistic Regression` · NYU coursework
+`Python` `Random Forest` `Logistic Regression` · Independent project
 
 I checked **2.47 million** UNSW-NB15 network flows for duplicates and conflicting labels before splitting the data. I separated attack detection from eight-class categorization so I could tune the alert threshold independently.
 
 On **9,151 validation attack flows**, the random forest scored **0.710 macro F1** compared with **0.474** for logistic regression. I used macro F1 to give rare attack categories the same weight as common ones.
 
-## More work
+### Missing Data and Fairness in Clinical Prediction
+
+`SUPPORT2` `Imputation` `Model Evaluation` · Team project
+
+Does a smaller gap in lab estimation errors lead to fairer mortality predictions? In a study of **8,832 patients**, I masked known lab values to simulate missing data and compared estimates with the original measurements across demographic groups.
+
+Our team found that a fairness penalty narrowed the racial gap in estimation error in **14 of 32 scenarios**. In all 14, both groups’ errors increased. Tracking each group’s error alongside the gap made that trade-off visible.
+
+### Textbook Genius
+
+`Python` `Django REST Framework` `React` · Team project
+
+On a six-person team, I built account and discussion features for a platform where students can discuss textbooks in the context of a specific course and instructor.
+
+- **Registration** — I implemented email verification and wrapped account and profile creation in one database transaction. If the profile insert failed, the account creation rolled back too.
+- **Discussions and profiles** — I modeled comments in Django, connected REST endpoints to React components, and added partial profile updates and avatar uploads.
 
 <details>
-<summary><strong>Missing data and fairness in clinical prediction</strong> · SUPPORT2 · Team research</summary>
-
-I simulated missing lab values and compared estimation errors across demographic groups in a study of **8,832 patients**. Our team found that a fairness penalty narrowed the racial gap in imputation error in 14 of 32 scenarios. In all 14, both groups’ errors increased. Examining each group separately revealed what the gap alone concealed.
-
-</details>
-
-<details>
-<summary><strong>Textbook Genius</strong> · Django REST Framework · React</summary>
-
-On a six-person team, I implemented email verification, profile editing, avatar uploads, and discussion APIs. I wrapped account and profile creation in one atomic transaction so a failed profile insert would roll back the account too.
-
-</details>
-
-<details>
-<summary><strong>Digital Image Watermarking</strong> · Python · OpenCV · Undergraduate thesis</summary>
+<summary><strong>Digital Image Watermarking</strong> · Python · OpenCV · Independent project</summary>
 
 I used feature matching and RANSAC to realign rotated images before extracting a watermark. Under a simulated 15° rotation, extraction success rose from **42% to 97%** compared with extraction without feature alignment.
 
