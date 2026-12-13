@@ -15,18 +15,37 @@ I build backend services in **Java** and data pipelines with **Python and Spark*
   <img alt="Django" src="https://img.shields.io/badge/Django-165440?style=flat&amp;logo=django&amp;logoColor=white">
 </p>
 
-## Selected projects
+## Full-stack applications
 
 ### [JobTrack Pro](https://github.com/TeachMeCodePleaz/JobTrack-Pro)
 
-`Java` `Spring Boot` `JDBC` `SQLite` · Independent project
+`Java` `Spring Boot` `JavaScript` `JDBC` `SQLite` · Independent project
 
-I built a web app to track job applications, explore openings, and compare a résumé with a job description. The backend handles two workloads with different concurrency needs.
+I built a JavaScript dashboard backed by Spring Boot REST APIs. Users can track applications, explore openings, and compare a résumé with a job description.
 
 - **Fetching listings** — Every 30 seconds, a scheduled task uses `CompletableFuture` and a three-thread pool to request GitHub branches in parallel.
 - **Saving changes** — A dedicated single-thread executor queues SQLite writes so they run one at a time.
 
+<img src="https://raw.githubusercontent.com/TeachMeCodePleaz/TeachMeCodePleaz/main/jobtrack.png" width="710" alt="JobTrack Pro demo showing 50 openings, top hiring companies and role listings">
+
 [Source](https://github.com/TeachMeCodePleaz/JobTrack-Pro) · [Scheduled fetcher](https://github.com/TeachMeCodePleaz/JobTrack-Pro/blob/main/src/main/java/com/jobtrack/service/GitHubApiMonitor.java) · [Write queue](https://github.com/TeachMeCodePleaz/JobTrack-Pro/blob/main/src/main/java/com/jobtrack/db/DatabaseExecutor.java)
+
+### [Textbook Genius](https://github.com/OkenBarrel/TestbookGenius)
+
+`React` `Python` `Django REST Framework` · Team project
+
+Our six-person team built a platform for finding textbooks by course and instructor. I worked across the React frontend and Django backend on registration, profiles, and discussions.
+
+- **Accounts** — I implemented email verification and created the user and profile in one transaction so a failed profile insert rolls back both writes.
+- **Discussions** — I linked comments to a textbook’s use in a specific class, keeping conversations separate when different instructors assign the same book.
+
+[Team repository](https://github.com/OkenBarrel/TestbookGenius) · [React discussion UI](https://github.com/OkenBarrel/TestbookGenius/blob/main/textbook_genius/reactapp/src/components/CommentComponent.js) · [Django API](https://github.com/OkenBarrel/TestbookGenius/blob/main/textbook_genius/api/views.py)
+
+<img src="https://raw.githubusercontent.com/TeachMeCodePleaz/TeachMeCodePleaz/main/textbook.png" width="550" alt="Original Chinese-language search interface wireframe with grade filters and textbook results">
+
+*Team design mockup · Students can search by textbook, course, or instructor.*
+
+## Data engineering and machine learning
 
 ### [U.S. Weather Exposure for Livestock Planning](https://github.com/TeachMeCodePleaz/livestock-weather-risk)
 
@@ -42,11 +61,13 @@ I calculated each station’s rate using only valid observation days, then avera
 
 ### Network Traffic Triage
 
-`Python` `Random Forest` `Logistic Regression` · Independent project
+`Python` `XGBoost` `UNSW-NB15` · Independent project
 
-I checked **2.47 million** UNSW-NB15 network flows for duplicates and conflicting labels before splitting the data. I separated attack detection from eight-class categorization so I could tune the alert threshold independently.
+I built a pipeline that checks policy rules first, then uses one classifier to flag suspicious traffic and a second to identify the attack category. I split records by feature fingerprint to keep duplicate flows out of the evaluation.
 
-On **9,151 validation attack flows**, the random forest scored **0.710 macro F1** compared with **0.474** for logistic regression. I used macro F1 to give rare attack categories the same weight as common ones.
+On **297,614 held-out flows**, the detector achieved **93.50% attack recall** and **90.03% attack F1**. Across all 9,151 attack flows, the pipeline detected and correctly categorized **87.19%**.
+
+<img src="https://raw.githubusercontent.com/TeachMeCodePleaz/TeachMeCodePleaz/main/triage.png" width="710" alt="Of 9,151 attacks, 7,979 were categorized correctly, 577 were detected but misclassified and 595 were missed.">
 
 ### Missing Data and Fairness in Clinical Prediction
 
@@ -56,14 +77,9 @@ Does a smaller gap in lab estimation errors lead to fairer mortality predictions
 
 Our team found that a fairness penalty narrowed the racial gap in estimation error in **14 of 32 scenarios**. In all 14, both groups’ errors increased. Tracking each group’s error alongside the gap made that trade-off visible.
 
-### Textbook Genius
+<img src="https://raw.githubusercontent.com/TeachMeCodePleaz/TeachMeCodePleaz/main/imputation.png" width="710" alt="Imputation error gaps by penalty weight for sex and race across four missingness patterns">
 
-`Python` `Django REST Framework` `React` · Team project
-
-On a six-person team, I built account and discussion features for a platform where students can discuss textbooks in the context of a specific course and instructor.
-
-- **Registration** — I implemented email verification and wrapped account and profile creation in one database transaction. If the profile insert failed, the account creation rolled back too.
-- **Discussions and profiles** — I modeled comments in Django, connected REST endpoints to React components, and added partial profile updates and avatar uploads.
+*Team results · A stronger penalty generally reduced the gap by race, while the gap by sex changed little.*
 
 <details>
 <summary><strong>Digital Image Watermarking</strong> · Python · OpenCV · Independent project</summary>
