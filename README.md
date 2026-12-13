@@ -2,7 +2,7 @@
 
 **Software Engineer · Backend & Data Engineering**  
 M.S. in Computer Science at NYU Tandon · May 2027 · New York, NY  
-Open to 2027 new grad roles · [LinkedIn](https://www.linkedin.com/in/ruihan-z-53b78b395)
+Open to 2027 new grad roles · [Portfolio](https://teachmecodepleaz.github.io/) · [LinkedIn](https://www.linkedin.com/in/ruihan-z-53b78b395)
 
 I build backend services in **Java** and data pipelines with **Python and Spark**. During my internship at **CIeNET Technologies**, I built automotive test tools and traced false alarms in display checks to a screen-boundary edge case.
 
@@ -13,7 +13,19 @@ I build backend services in **Java** and data pipelines with **Python and Spark*
   <img alt="SQL" src="https://img.shields.io/badge/SQL-355367?style=flat&amp;logo=sqlite&amp;logoColor=white">
   <img alt="Apache Spark" src="https://img.shields.io/badge/Apache%20Spark-B84922?style=flat&amp;logo=apachespark&amp;logoColor=white">
   <img alt="Django" src="https://img.shields.io/badge/Django-165440?style=flat&amp;logo=django&amp;logoColor=white">
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-343740?style=flat&amp;logo=javascript&amp;logoColor=F7DF1E">
+  <img alt="React" src="https://img.shields.io/badge/React-163954?style=flat&amp;logo=react&amp;logoColor=61DAFB">
 </p>
+
+<details>
+<summary>Additional languages and tools</summary>
+
+- **Languages** — C, C++, HTML, CSS
+- **Backend and data** — Django REST Framework, JDBC, SQLite, PySpark, Hadoop MapReduce
+- **Testing and development** — JUnit, Mockito, Git, Gerrit, Jenkins, Maven, Linux
+- **Machine learning and vision** — XGBoost, NumPy, OpenCV
+
+</details>
 
 ## Full-stack applications
 
