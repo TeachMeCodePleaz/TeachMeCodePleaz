@@ -4,7 +4,7 @@
 Open to **Spring 2027 full-time SWE internships** and **2027 new grad SWE roles**  
 [Portfolio](https://teachmecodepleaz.github.io/) · [LinkedIn](https://www.linkedin.com/in/ruihan-z-53b78b395)
 
-My projects range from full-stack web applications to large-scale data processing. At CIeNET Technologies, I developed Python tools for automotive testing and validated them on devices with Android Debug Bridge.
+At CIeNET Technologies, I developed Python tools for C-ATS Auto and verified them on automotive test devices with Android Debug Bridge. My projects include a Java application tracker, a React and Django textbook forum, and a Spark analysis of 169 million weather records.
 
 <p>
   <img alt="Java" src="https://img.shields.io/badge/Java-244663?style=flat&amp;logo=openjdk&amp;logoColor=white">
@@ -21,9 +21,9 @@ My projects range from full-stack web applications to large-scale data processin
 <summary>More languages and tools</summary>
 
 - **Languages** · C, C++, HTML, CSS, Verilog
-- **Web and storage** · Django REST Framework, JDBC, SQLite
-- **Data and ML** · PySpark, Spark SQL, Hadoop MapReduce, XGBoost, Unsloth, NumPy, OpenCV
-- **Testing and builds** · JUnit, Mockito, Maven, Jenkins
+- **Web and storage** · Django REST Framework, JDBC, Jackson, SQLite, H2
+- **Data and ML** · PySpark, Spark SQL, Parquet, Gemini API, Hadoop MapReduce, XGBoost, Unsloth, NumPy, OpenCV
+- **Testing and builds** · JUnit, Mockito, MockMvc, Maven, Jenkins
 - **Development** · Git, Gerrit, Jira, Linux, ADB
 
 </details>
@@ -34,7 +34,11 @@ My projects range from full-stack web applications to large-scale data processin
 
 `Java` `Spring Boot` `JavaScript` `JDBC` `SQLite` · Independent project
 
-A single dashboard for tracking applications, exploring openings and comparing a résumé with a job description. The Spring Boot backend fetches listings concurrently with a three-thread pool and `CompletableFuture`. A separate single-thread executor serializes writes to SQLite.
+A single dashboard for tracking applications, exploring openings and comparing a résumé with a job description.
+
+- **Listing refresh** · Three workers fetch GitHub branches concurrently with `CompletableFuture`. The parser keeps up to 50 distinct company and role pairs.
+- **Storage** · A dedicated executor serializes SQLite writes through parameterized JDBC statements.
+- **Résumé workshop** · Gemini 2.5 Flash compares a résumé with a job description. Jackson parses the JSON response so the UI can show skill gaps.
 
 [Source](https://github.com/TeachMeCodePleaz/JobTrack-Pro) · [Scheduled fetcher](https://github.com/TeachMeCodePleaz/JobTrack-Pro/blob/main/src/main/java/com/jobtrack/service/GitHubApiMonitor.java) · [Write queue](https://github.com/TeachMeCodePleaz/JobTrack-Pro/blob/main/src/main/java/com/jobtrack/db/DatabaseExecutor.java)
 
@@ -53,7 +57,7 @@ A single dashboard for tracking applications, exploring openings and comparing a
 
 A six-person project for finding textbooks and discussing them in the context of a specific course and instructor.
 
-I implemented email verification, profile editing and course-specific discussions across React and Django REST Framework. Account creation uses a single database transaction so a failed profile insert rolls back the user record too.
+I implemented email verification and atomic account creation, so a failed profile insert also rolls back the user record. I also built the React discussion component and Django ORM queries that keep comments tied to each course and instructor. Profile updates accept multipart avatar uploads without requiring students to resubmit every field.
 
 [Team repository](https://github.com/OkenBarrel/TestbookGenius) · [React discussion UI](https://github.com/OkenBarrel/TestbookGenius/blob/main/textbook_genius/reactapp/src/components/CommentComponent.js) · [Django API](https://github.com/OkenBarrel/TestbookGenius/blob/main/textbook_genius/api/views.py)
 
@@ -74,7 +78,7 @@ I implemented email verification, profile editing and course-specific discussion
 
 `PySpark` `Spark SQL` `Parquet` · Team project
 
-A Spark pipeline processed **169 million NOAA station-days** from 2000 through 2025. I built the annual and seasonal analyses and tested how missing observations affected state comparisons. Raising the minimum coverage from 180 to 270 or 330 valid days changed the rates but preserved the ranking for each hazard.
+A Spark pipeline processed **169 million NOAA station-days** from 2000 through 2025. I built annual and seasonal aggregations using valid observation days for each hazard, then used Spark SQL window functions to rank states. Raising the minimum coverage from 180 to 270 or 330 valid days changed the rates but preserved the ranking for each hazard.
 
 [![Annual exposure to extreme heat, severe cold and heavy precipitation in Texas, Iowa and Wisconsin, 2000–2025](https://raw.githubusercontent.com/TeachMeCodePleaz/livestock-weather-risk/main/reports/figures/weather_analytics_full_2000_2025/annual_exposure.png)](https://github.com/TeachMeCodePleaz/livestock-weather-risk/blob/main/reports/figures/weather_analytics_full_2000_2025/annual_exposure.png)
 
@@ -82,10 +86,12 @@ A Spark pipeline processed **169 million NOAA station-days** from 2000 through 2
 
 ### Network Traffic Triage
 
+[Evaluation and pipeline](https://teachmecodepleaz.github.io/#network-traffic)
+
 `Python` `Unsloth` `LoRA` `XGBoost` · Independent project
 
-- **Language model** · Fine-tuned LFM2.5-350M to label UNSW-NB15 traffic. All 858 responses on a stratified diagnostic sample parsed as JSON. Binary macro F1 was **0.8352**, while multiclass macro F1 was **0.5433**.
-- **Two-stage classifier** · Policy checks route permitted traffic to a binary detector. Only flagged flows reach an eight-class model. On **297,614 held-out flows** separated by feature fingerprint, the detector achieved **93.50% attack recall** and **90.03% attack F1**.
+- **Language model** · Fine-tuned LFM2.5-350M to label UNSW-NB15 traffic. All 858 responses on a stratified sample reused for model selection parsed as JSON. Binary macro F1 was **0.8352**, while multiclass macro F1 was **0.5433**.
+- **Two-stage XGBoost classifier** · Policy checks route permitted traffic to a binary detector. Only flagged flows reach an eight-class model. On **297,614 held-out flows** separated by feature fingerprint, the detector achieved **93.50% attack recall** and **90.03% attack F1**.
 
 <details>
 <summary>Detection and classification results for 9,151 held-out attacks</summary>
@@ -95,6 +101,8 @@ A Spark pipeline processed **169 million NOAA station-days** from 2000 through 2
 </details>
 
 ### Missing Data and Fairness in Clinical Prediction
+
+[Study results](https://teachmecodepleaz.github.io/#missing-data)
 
 `SUPPORT2` `Imputation` `Model evaluation` · Team project
 
@@ -109,8 +117,8 @@ I simulated missing lab measurements in a study of **8,832 patients**. A fairnes
 
 ## Computer vision and embedded systems
 
-**Digital Image Watermarking** · Python, OpenCV, NumPy  
+**[Digital Image Watermarking](https://teachmecodepleaz.github.io/#watermarking)** · Python, OpenCV, NumPy  
 Feature matching and RANSAC alignment raised watermark recovery from **42% to 97%** under a simulated 15° rotation in my undergraduate thesis. [View the extraction interface](https://teachmecodepleaz.github.io/w13.png)
 
-**Child Companion Crawling Robot** · C, Verilog, UART  
+**[Child Companion Crawling Robot](https://teachmecodepleaz.github.io/#robot)** · C, Verilog, UART  
 I implemented sensor-driven control for six movement patterns and a state machine for UART commands and status updates. The team integrated infrared control and MP3 playback for music and classical Chinese poetry. [Watch the gait demo](https://teachmecodepleaz.github.io/robot-sound.mp4?v=gait)
