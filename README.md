@@ -1,7 +1,7 @@
-# Hi, I’m Ruihan Zhang 👋
+# Ruihan Zhang
 
-I’m pursuing an M.S. in Computer Science at NYU and graduating in **May 2027**. I’m looking for a **full-time software engineering internship in Spring 2027** or a **2027 new grad SWE role**.
-
+**Software Engineer** · M.S. in Computer Science at NYU Tandon · May 2027  
+Open to **Spring 2027 full-time SWE internships** and **2027 new grad SWE roles**  
 [Portfolio](https://teachmecodepleaz.github.io/) · [LinkedIn](https://www.linkedin.com/in/ruihan-z-53b78b395)
 
 ## Experience
